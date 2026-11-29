@@ -271,17 +271,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSSearchFieldDelegate,
     private var hotKeyRef: EventHotKeyRef?
     private var hotKey = HotKey.load()
     private var searchMenuItem: NSMenuItem!
-    private var extensionMenuItem: NSMenuItem!
     private var launchMenuItem: NSMenuItem?
-    /// When false, the pasted file is named "thumbs up" instead of "thumbs up.gif".
-    private var includeGifExtension: Bool {
-        get { UserDefaults.standard.object(forKey: "includeGifExtension") as? Bool ?? false }
-        set { UserDefaults.standard.set(newValue, forKey: "includeGifExtension") }
-    }
-    /// Apps that only accept a pasted image when the file name ends in ".gif" (e.g. Microsoft Teams).
-    private static let appsRequiringGifExtension: Set<String> = ["com.microsoft.teams2", "com.microsoft.teams"]
-    private var targetRequiresGifExtension: Bool {
-        previousApp?.bundleIdentifier.map { Self.appsRequiringGifExtension.contains($0) } ?? false
+    /// Apps known to accept a pasted GIF without ".gif" in the file name (Slack then shows "thumbs up").
+    /// Everywhere else (Teams, browsers, …) the extension is required to recognise the file as an image.
+    private static let appsAllowingNoGifExtension: Set<String> = ["com.tinyspeck.slackmacgap"]
+    private var targetAllowsNoGifExtension: Bool {
+        previousApp?.bundleIdentifier.map { Self.appsAllowingNoGifExtension.contains($0) } ?? false
     }
 
     private var previousApp: NSRunningApplication?
@@ -357,10 +352,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSSearchFieldDelegate,
         let menu = NSMenu()
         searchMenuItem = menu.addItem(withTitle: "", action: #selector(togglePanel), keyEquivalent: "")
         searchMenuItem.target = self
-        extensionMenuItem = menu.addItem(
-            withTitle: "Add .gif to File Name", action: #selector(toggleGifExtension), keyEquivalent: "")
-        extensionMenuItem.target = self
-        extensionMenuItem.state = includeGifExtension ? .on : .off
         menu.addItem(withTitle: "Change Shortcut…", action: #selector(changeShortcut), keyEquivalent: "")
             .target = self
         menu.addItem(withTitle: "Set GIPHY API Key…", action: #selector(promptForAPIKey), keyEquivalent: "")
@@ -502,11 +493,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSSearchFieldDelegate,
             SMAppService.openSystemSettingsLoginItems()
         }
         launchMenuItem?.state = service.status == .enabled ? .on : .off
-    }
-
-    @objc func toggleGifExtension() {
-        includeGifExtension.toggle()
-        extensionMenuItem.state = includeGifExtension ? .on : .off
     }
 
     @objc func changeShortcut() {
@@ -779,7 +765,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSSearchFieldDelegate,
     private func pasteSelected(copyOnly: Bool) {
         guard !isPasting, selectedIndex < gifs.count, let url = gifs[selectedIndex].originalURL else { return }
         let name = gifs[selectedIndex].fileName(
-            searchTerm: lastQuery, withExtension: includeGifExtension || targetRequiresGifExtension)
+            searchTerm: lastQuery, withExtension: !targetAllowsNoGifExtension)
         isPasting = true
         setStatus("Downloading GIF…")
         Task { [weak self] in
