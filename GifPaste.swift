@@ -100,7 +100,6 @@ enum APIKeyStore {
     }
 
     static func load() -> String? {
-        if let env = ProcessInfo.processInfo.environment["GIPHY_API_KEY"], !env.isEmpty { return env }
         if let cached { return cached }
 
         var query = baseQuery

@@ -41,7 +41,7 @@ The GIF is pasted as a file named after your search term (for example `thumbs up
 - To change the shortcut: menu bar icon → Change Shortcut…, then press the new combo (it must include ⌘, ⌃ or ⌥). It's saved across restarts. Esc cancels, and "Reset" restores ⌃⌥G.
 - To change the rating (default `g`) or language, edit `Config` at the top of `GifPaste.swift` and rebuild.
 - After each rebuild, macOS treats the app as new: remove GifPaste from Accessibility and add it again.
-- The key is stored in your login Keychain (Keychain Access → search "GifPaste"). To change it: menu bar icon → Set GIPHY API Key…. The env var `GIPHY_API_KEY` overrides it.
+- The key is stored in your login Keychain (Keychain Access → search "GifPaste"). To change it: menu bar icon → Set GIPHY API Key….
 - After a rebuild, macOS may ask once whether GifPaste may use the Keychain item. Click "Always Allow".
 - A GIPHY development key is rate-limited (roughly 100 requests per hour).
 - GIPHY's terms require "Powered by GIPHY" attribution, which is shown in the panel footer.
