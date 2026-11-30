@@ -9,7 +9,7 @@ Use [Conventional Commits](https://www.conventionalcommits.org/). Releases are a
 - `feat!: …` or a `BREAKING CHANGE:` footer → major release
 - `docs:`, `chore:`, `refactor:`, `ci:`, `build:` → no release
 
-Never edit `CHANGELOG.md`, `version.txt` or `.release-please-manifest.json` by hand.
+Never edit `CHANGELOG.md` or `.release-please-manifest.json` by hand.
 
 ## Build
 

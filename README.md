@@ -20,6 +20,7 @@ Requires the Xcode Command Line Tools (`xcode-select --install`).
 
 - `scripts/build.sh dev` builds "GifPaste Dev" and starts it from `/Applications`. It has its own settings, API key and login item, uses ⌃⌥⇧G and shows "DEV" in the menu bar, so it runs next to the Homebrew version.
 - `scripts/build.sh install` builds the regular app into `/Applications`. That replaces the Homebrew copy, so run `brew uninstall gifpaste` first.
+- `scripts/create-signing-cert.sh` (maintainer, once): creates the "GifPaste Signing" certificate, stores it in 1Password and sets the GitHub secrets for the release workflow.
 - Releases are automatic: see `AGENTS.md` for the commit convention.
 
 ## Use
@@ -32,17 +33,18 @@ Requires the Xcode Command Line Tools (`xcode-select --install`).
 | ⌘↵ | Copy only |
 | Esc | Close |
 
-An empty search shows trending GIFs. Clicking a GIF also pastes it.
+An empty search shows trending GIFs. The arrow keys or hovering show a larger preview on the right. Clicking a GIF also pastes it.
 
 The GIF is pasted as a file named after your search term (for example `thumbs up.gif`). Slack and similar apps show that name next to the GIF. Trending GIFs use their GIPHY title instead. The name always ends in ".gif", because most apps (Teams, browsers such as WhatsApp Web) only accept the paste with it. Slack is the exception: there the name has no ".gif", and Slack still shows an animated GIF.
 
 ## Notes
 
 - To change the shortcut: menu bar icon → Change Shortcut…, then press the new combo (it must include ⌘, ⌃ or ⌥). It's saved across restarts. Esc cancels, and "Reset" restores ⌃⌥G.
+- To start at login: menu bar icon → Launch at Login (macOS 13+).
 - To change the rating (default `g`) or language, edit `Config` at the top of `GifPaste.swift` and rebuild.
-- After each rebuild, macOS treats the app as new: remove GifPaste from Accessibility and add it again.
+- Builds signed with the "GifPaste Signing" certificate (Homebrew releases, and local builds once the certificate is in your Keychain) keep their Accessibility and Keychain permissions across updates. Ad hoc builds without it must be allowed again after every build.
 - The key is stored in your login Keychain (Keychain Access → search "GifPaste"). To change it: menu bar icon → Set GIPHY API Key….
-- After a rebuild, macOS may ask once whether GifPaste may use the Keychain item. Click "Always Allow".
+- When switching from an older or ad hoc build, macOS asks once whether GifPaste may use the Keychain item. Click "Always Allow".
 - A GIPHY development key is rate-limited (roughly 100 requests per hour).
 - GIPHY's terms require "Powered by GIPHY" attribution, which is shown in the panel footer.
 - App icon: source is `icon/icon.svg`; `icon/AppIcon.icns` is generated from it (rendered at 1024 px).
