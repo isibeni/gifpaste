@@ -9,7 +9,7 @@ Simplified from the Raycast "GIF Search" extension (MIT): GIPHY only, no favorit
 brew install isibeni/tap/gifpaste
 ```
 
-1. Enter a GIPHY API key when prompted. Get a free one at developers.giphy.com (Create an API Key → API). The same dialog offers "Launch at login" (macOS 13+).
+1. Enter a GIPHY API key when prompted. Get a free one at developers.giphy.com (Create an API Key → API). The same dialog offers "Launch at login" (macOS 13+). After saving, the search opens once so you can try it right away.
 2. Allow GifPaste under System Settings → Privacy & Security → Accessibility. This lets it send ⌘V. Without it, the GIF is only copied and you press ⌘V yourself.
 
 Update with `brew upgrade`.

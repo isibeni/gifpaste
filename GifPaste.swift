@@ -806,6 +806,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSSearchFieldDelegate,
         let alert = NSAlert()
         alert.messageText = firstRun ? "Welcome to GifPaste" : "GIPHY API key"
         alert.informativeText = "Create a free key at developers.giphy.com (Create an API Key → API)."
+            + (firstRun ? "\n\nThen press \(hotKey.label) in any app, search, and press ↵ to paste the GIF." : "")
         let field = NSSecureTextField(frame: NSRect(x: 0, y: 0, width: 320, height: 24))
         field.placeholderString = firstRun ? "Paste key" : "Key saved. Paste a new one to replace it"
 
@@ -843,6 +844,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSSearchFieldDelegate,
         if let launchCheckbox {
             setLaunchAtLogin(launchCheckbox.state == .on)
         }
+        if firstRun { showPanel() } // show right away what the app does
     }
 }
 
