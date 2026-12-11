@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/isibeni/gifpaste/compare/v0.1.1...v0.2.0) (2026-12-11)
+
+
+### Features
+
+* explain shortcut in welcome dialog and open search after setup ([51a83db](https://github.com/isibeni/gifpaste/commit/51a83db8298c745b0c3a396c668e600dc48acb0e))
+
 ## [0.1.1](https://github.com/isibeni/gifpaste/compare/v0.1.0...v0.1.1) (2026-11-29)
 
 
