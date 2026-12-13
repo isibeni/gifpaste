@@ -13,4 +13,4 @@ Never edit `CHANGELOG.md` or `.release-please-manifest.json` by hand.
 
 ## Build
 
-`scripts/build.sh dev` builds "GifPaste Dev" (separate bundle ID, settings and API key, shortcut ⌃⌥⇧G) and restarts it. Use it for testing; it runs next to the Homebrew version.
+`scripts/build.sh dev` builds "GifPaste Dev" (separate bundle ID, settings and API key, shortcut ⌃⌥⇧G) and restarts it. Use it for testing; it runs next to the Homebrew version. `scripts/remove-dev.sh` removes it completely.

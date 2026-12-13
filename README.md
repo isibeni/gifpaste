@@ -19,6 +19,7 @@ Update with `brew upgrade`.
 Requires the Xcode Command Line Tools (`xcode-select --install`).
 
 - `scripts/build.sh dev` builds "GifPaste Dev" and starts it from `/Applications`. It has its own settings, API key and login item, uses ⌃⌥⇧G and shows "DEV" in the menu bar, so it runs next to the Homebrew version.
+- `scripts/remove-dev.sh` removes GifPaste Dev completely (app, settings, API key, Accessibility). Together with `scripts/build.sh dev` that gives you a fresh install, e.g. to test the first-run flow.
 - `scripts/build.sh install` builds the regular app into `/Applications`. That replaces the Homebrew copy, so run `brew uninstall gifpaste` first.
 - `scripts/create-signing-cert.sh` (maintainer, once): creates the "GifPaste Signing" certificate, stores it in 1Password and sets the GitHub secrets for the release workflow.
 - Releases are automatic: see `AGENTS.md` for the commit convention.
